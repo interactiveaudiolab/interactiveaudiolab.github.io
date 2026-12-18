@@ -1,21 +1,21 @@
 <li class="media preview-list">
-    {% if item.image %}
+    {% if item.data.image %}
         <div>
-            <img class="mr-3" src="{{ item.image }}" alt="{{ item.altdescription }}">
+            <img class="mr-3" src="{{ item.data.image }}" alt="{{ item.data.altdescription }}">
         </div>
     {% endif %}
 
     <div class="mt-0 mb-1">
-        <h2 class=""><a href="{{ item.url }}">{{ item.name }}</a></h2>
+        <h2 class=""><a href="{{ item | itemUrl }}">{{ item.data.name }}</a></h2>
         <h3 class=" h4 text-muted">
             <!-- checks for course-number to display course-only information -->
-            {% if item.course-number %}
-            {{ item.university }}, {{ item.course-number }} {{ item.quarter-held }}
+            {% if item.data.course-number %}
+            {{ item.data.university }}, {{ item.data.course-number }} {{ item.data.quarter-held }}
             {% endif %}
 
             <!-- checks for creators -->
-            {% if item.creators %}
-                {% for creator in item.creators %}
+            {% if item.data.creators %}
+                {% for creator in item.data.creators %}
                     {% if forloop.last == true %}
                         {{ creator }}
                     {% else %}
@@ -26,8 +26,8 @@
 
         </h3>
         <!-- checking for creators because courses should not list an excerpt -->
-        {% if item.creators %}
-            <p>{{ item.excerpt | markdownify }}</p>
+        {% if item.data.creators %}
+            <p>{{ item | excerpt | markdownify }}</p>
         {% endif %}
     </div>
 </li>

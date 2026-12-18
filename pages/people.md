@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: liquid
 layout: default
 title: People
 permalink: /people/
@@ -19,7 +20,7 @@ navigation: people
     </ul>
 </nav>
 
-{% include list.html collection=site.people-current title="Current Members" anchor-tag="current" %}
+{% include list.html collection=collections.people-current title="Current Members" anchor-tag="current" %}
 
-{% include list.html collection=site.people-alumni title="Alumni" anchor-tag="alumni" %}
+{% include list.html collection=collections.people-alumni title="Alumni" anchor-tag="alumni" %}
 

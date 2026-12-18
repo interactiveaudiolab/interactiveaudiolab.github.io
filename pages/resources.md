@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: liquid
 layout: default
 title: Resources
 permalink: /resources/
@@ -16,9 +17,9 @@ navigation: resources
 
 <div class="row">
     <div class="col-md">
-            {% include preview-list.html collection=site.courses title="Course Materials" link="teaching.html" %}
+            {% include preview-list.html collection=collections.courses title="Course Materials" link="teaching.html" %}
     </div>
     <div class="col-md">
-        {% include preview-list.html collection=site.datasets title="Datasets" link="datasets.html" %}
+        {% include preview-list.html collection=collections.datasets title="Datasets" link="datasets.html" %}
     </div>
 </div>

@@ -3,21 +3,21 @@ layout: default
 ---
 
 <div class="row">
-    {% if page.image %}
+    {% if image %}
         <div class="col-lg-3">
-            <img class="img-fluid" src="{{ page.image }}" alt="{{ page.altdescription }}">
+            <img class="img-fluid" src="{{ image }}" alt="{{ altdescription }}">
         </div>
     {% endif %}
 
     <header class="col-md-auto align-items-center">
-        <h1 class="display-5">{{ page.name }}</h1>
-        <h2>{{ page.position }}</h2>
-        {% if page.website %}
-            <h3><a href="{{page.website}}">Website</a></h3>
+        <h1 class="display-5">{{ name }}</h1>
+        <h2>{{ position }}</h2>
+        {% if website %}
+            <h3><a href="{{website}}">Website</a></h3>
         {% endif %}
 
-        {% if page.email %}
-            <h3><a href="mailto:{{page.email}}">Email</a></h3>
+        {% if email %}
+            <h3><a href="mailto:{{email}}">Email</a></h3>
         {% endif %}
     </header>
 </div>

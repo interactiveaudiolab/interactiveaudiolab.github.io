@@ -1,0 +1,4 @@
+<ul class="bibliography">{% for entry in publications.byYear[include.year] %}<li><span id="{{ entry.key }}">{{ entry.reference }}</span>
+
+{% include publication-details.html %}</li>
+{% endfor %}</ul>

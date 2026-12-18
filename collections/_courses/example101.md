@@ -62,12 +62,13 @@ Attendance is not graded.
 ## Course Calendar
 <!-- http://www.tablesgenerator.com/markdown_tables might be useful for creating more tavbles in the future -->
 
-{:.table}
 | Week 	| Date        	| Topic                          	| Due  	| Points 	|
 |------	|-------------	|--------------------------------	|------	|--------	|
 | 1    	| Mon, Jan 7  	| Course Intro, Recording Basics 	|      	|        	|
 | 2    	| Mon, Jan 14 	| Pitch, Tuning Systems          	| HW 0 	| 5      	|
 |      	|             	|                                	|      	|        	|
+
+{.table}
 
 
 

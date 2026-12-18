@@ -1,20 +1,14 @@
----
-layout: default
-title: 
----
-{{reference}}
-
-<div class="{{key}}-materials">
+<div class="{{ entry.key }}-materials">
     <ul class="bibliography-details">
       <!-- show BibTex modal button -->
-      {% if entry.bibtex%}
+      {% if entry.bibtex %}
         <!-- Button trigger modal -->
-        <button type="button" class="btn btn-primary mr-2" data-toggle="modal" data-target="#{{key}}-bibtex">
+        <button type="button" class="btn btn-primary mr-2" data-toggle="modal" data-target="#{{ entry.key }}-bibtex">
           BibTeX
         </button>
           
           <!-- Modal -->
-        <div class="modal fade" id="{{key}}-bibtex" tabindex="-1" role="dialog" aria-labelledby="{{key}}-bibtex" aria-hidden="true">
+        <div class="modal fade" id="{{ entry.key }}-bibtex" tabindex="-1" role="dialog" aria-labelledby="{{ entry.key }}-bibtex" aria-hidden="true">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header">
@@ -24,7 +18,7 @@ title:
                 </button>
               </div>
               <div class="modal-body">
-                  <pre class="">{{entry.bibtex}}</pre>
+                  <pre class="">{{ entry.bibtex }}</pre>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -33,10 +27,10 @@ title:
           </div>
         </div>
 
-      {% endif%}
+      {% endif %}
         <!-- show URL for supporting text -->
       {% if entry.url %}
-      <a class="external-link" href="{{entry.url}}" target="_blank">Full text (PDF) <span class="fas fa-external-link-alt" title="PDF opens in a new window"></span><span class="sr-only">PDF opens in a new window</span></a>
+      <a class="external-link" href="{{ entry.url }}" target="_blank">Full text (PDF) <span class="fas fa-external-link-alt" title="PDF opens in a new window"></span><span class="sr-only">PDF opens in a new window</span></a>
       {% endif %}
 
     </ul>

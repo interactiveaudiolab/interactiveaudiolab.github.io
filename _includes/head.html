@@ -2,12 +2,27 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  {%- seo -%}
+  {%- assign seo_title = title | default: name -%}
+  {%- if seo_title and page.url != "/" %}
+  <title>{{ seo_title }} | {{ site.title }}</title>
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  {%- else %}
+  <title>{{ site.title }} | {{ site.description }}</title>
+  <meta property="og:title" content="{{ site.title }}">
+  {%- endif %}
+  {%- if name or page.date and layout == "post" -%}
+    {%- assign seo_description = page | excerpt | markdownify | plaintext -%}
+  {%- endif %}
+  <meta name="description" content="{{ seo_description | default: site.description | escape }}">
+  <meta property="og:description" content="{{ seo_description | default: site.description | escape }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{ page.url | absoluteUrl }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+  {%- if image %}
+  <meta property="og:image" content="{{ image | absoluteUrl }}">
+  {%- endif %}
   <link href="https://fonts.googleapis.com/css?family=Oswald|Roboto+Condensed" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css"">
-  
-  {%- feed_meta -%}
-  {%- if jekyll.environment == 'production' and site.google_analytics -%}
-    {%- include google-analytics.html -%}
-  {%- endif -%}
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link type="application/atom+xml" rel="alternate" href="/feed.xml" title="{{ site.title }}">
 </head>
