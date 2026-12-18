@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="">
-  {%- if page.title -%}
+  {%- if title -%}
     {%- include title.html-%}
   {%- endif -%}
 
@@ -13,22 +13,19 @@ layout: default
 
   <div class="row">
     <div class="col-md">
-      {%- if site.posts.size > 0 -%}
+      {%- if collections.posts.size > 0 -%}
         
-          <h2 class="h1">{{ page.list_title | default: "Latest News" }}</h2>
+          <h2 class="h1">{{ list_title | default: "Latest News" }}</h2>
           <ul class="list-unstyled">
-            {%- for post in site.posts -%}
+            {%- assign newest_first = collections.posts | reverse -%}
+            {%- for post in newest_first -%}
             <li class="category-list">
-              {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
               <h3>
-                <a class="" href="{{ post.url | relative_url }}">
-                  {{ post.title | escape }}
+                <a class="" href="{{ post.url }}">
+                  {{ post.data.title | escape }}
                 </a>
               </h3>
-              <h4 class="text-muted">{{ post.date | date: date_format }}</h4>
-              {%- if site.show_excerpts -%}
-                {{ post.excerpt }}
-              {%- endif -%}
+              <h4 class="text-muted">{{ post.date | date: "LLL d, yyyy" }}</h4>
             </li>
             {%- endfor -%}
           </ul>
@@ -36,7 +33,7 @@ layout: default
       </div>
 
       <div class="col-md">
-            {% include preview-list.html collection=site.projects-featured title="Projects" link="/projects" %}
+            {% include preview-list.html collection=collections.projects-featured title="Projects" link="/projects" %}
           
     </div>
 </div>

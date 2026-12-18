@@ -218,7 +218,7 @@
     </layout>
   </citation>
   <!-- Bibliography -->
-  <bibliography entry-spacing="0" second-field-align="flush">
+  <bibliography entry-spacing="0">
     <layout>
       <!-- Citation Number -->
       <!-- <text variable="citation-number" prefix="[" suffix="]"/> -->
@@ -328,11 +328,11 @@
             </group>
           </else>
         </choose>
-        <choose>
-          <!-- <if variable="URL">
+        <!-- <choose>
+          <if variable="URL">
             <text value=" [Online]"/>
-          </if> -->
-        </choose>
+          </if>
+        </choose> -->
       </group>
       <text macro="access"/>
     </layout>

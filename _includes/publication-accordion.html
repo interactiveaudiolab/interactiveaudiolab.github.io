@@ -7,7 +7,7 @@
   </div>
   <div id="collapse{{ include.year }}" class="collapse" aria-labelledby="heading{{ include.year }}" data-parent="#accordion">
     <div class="card-body">
-        {% bibliography --query @*[year= {{ include.year }}] %}
+        {% include bibliography.html year=include.year %}
     </div>
   </div>
 </div>

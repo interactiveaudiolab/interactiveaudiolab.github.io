@@ -3,11 +3,11 @@ layout: default
 ---
 {%- include title.html -%}
 
-{% if page.navigation %}
+{% if navigation %}
     <nav class="sub-nav">
         <ul class="nav">
             <li class="nav-item">
-                <a class="nav-link pl-0" href="/{{page.navigation}}">Return to {{ page.navigation | capitalize }}</a>
+                <a class="nav-link pl-0" href="/{{ navigation }}">Return to {{ navigation | capitalize }}</a>
             </li>
         </ul>
     </nav>

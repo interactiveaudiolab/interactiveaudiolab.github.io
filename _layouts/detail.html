@@ -3,20 +3,20 @@ layout: default
 ---
 <div class="row">
     <header class="col">
-        <h1 class="display-5">{{ page.name }}</h1>
+        <h1 class="display-5">{{ name }}</h1>
     </header>
 </div>
 
 <div class="row">
-    {% if page.image %}
+    {% if image %}
         <div class="col-lg-3">
-            <img class="img-fluid" src="{{ page.image }}" alt="{{ page.altdescription }}">
+            <img class="img-fluid" src="{{ image }}" alt="{{ altdescription }}">
         </div>
     {% endif %}
 
     <div class="col">
         <h2 class="text-muted">
-            {% for creator in page.creators %}
+            {% for creator in creators %}
                 {% if forloop.last == true %}
                     {{ creator }}
                 {% else %}
@@ -25,12 +25,12 @@ layout: default
             {% endfor %}
         </h2>
 
-        {% if page.external-url%}
-            <h3><a href="{{ page.external-url }}">{{ page.external-url-text }}</a></h3>
+        {% if external-url %}
+            <h3><a href="{{ external-url }}">{{ external-url-text }}</a></h3>
         {% endif %}
 
-        {% if page.funding %}
-            <h3>{{page.funding }}</h3>
+        {% if funding %}
+            <h3>{{ funding }}</h3>
         {% endif %}
     </div>
 </div>
@@ -39,6 +39,6 @@ layout: default
 
 <div class="row">
     <div class="col">
-        {{ content | markdownify }}
+        {{ content }}
     </div>
 </div>

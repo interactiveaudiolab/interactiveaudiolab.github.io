@@ -1,7 +1,7 @@
 <header>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark primary-nav" aria-label="primary navigation">
     <div class="container">
-      <a class="navbar-brand display" href="{{ "/" | relative_url }}">{{ site.title | upcase }}</a>
+      <a class="navbar-brand display" href="/">{{ site.title | upcase }}</a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -10,9 +10,7 @@
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
     
-          {%- assign default_paths = site.pages | map: "path" -%}
-    
-          {% for item in site.data.navigation.main %} 
+          {% for item in menu.main %} 
             <li class="nav-item">
               {% if item.url == page.url %}
                 <a class="nav-link active" href="{{ item.url }}">

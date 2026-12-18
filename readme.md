@@ -1,144 +1,101 @@
-# Quick Start
-The lab website is organized so that edits are made on the `source` branch, then
-compiled via Jekyll. The compiled files make up the `master` branch. Thus, the
-first step is to clone _both_ the `source` and `master` branches.
+# Interactive Audio Lab website
+
+This is the source for <https://interactiveaudiolab.github.io>. The site is built with
+[Eleventy](https://www.11ty.dev), a static site generator that runs on Node.js.
+
+**You do not need to build the site to publish it.** Every push to the `source` branch is built and
+published automatically by GitHub Actions (see `.github/workflows/deploy.yml`). The build takes a
+couple of minutes; progress is shown in the repository's **Actions** tab. If the build fails, the
+live site stays as it was and the Actions tab shows the error.
+
+You can even make small edits (a new person, a news item, a paper) directly in GitHub's web
+editor: commit to `source` and the site updates by itself.
+
+# Quick start (previewing changes on your computer)
+
+1. Install [Node.js](https://nodejs.org) version 20 or newer (the LTS version is a good choice).
+2. Clone the repository and install the dependencies:
 
 ```
-git clone -b source git@github.com:interactiveaudiolab/interactiveaudiolab.github.io.git interactiveaudiolab.github.io-source
-git clone git@github.com:interactiveaudiolab/interactiveaudiolab.github.io.git
+git clone -b source https://github.com/interactiveaudiolab/interactiveaudiolab.github.io.git
+cd interactiveaudiolab.github.io
+npm install
 ```
 
-If you prefer HTTPS then do it this way.
-```
-git clone -b source https://github.com/interactiveaudiolab/interactiveaudiolab.github.io.git interactiveaudiolab.github.io-source
-git clone https://github.com/interactiveaudiolab/interactiveaudiolab.github.io.git
-```
-
-Then, open the directory containing the `source` branch. Where you perform edits depends on
-what edits you are making.
-- If you want to add a course, dataset, person, or project, find the `collections` directory.
-- If you want to add a paper, first find the `_data` directory and enter its bibtex into the `references.bib` file (please put it in the right place chronologically). Then you need to add the pdf of the paper in the `assets` directory.
-- If you want to add an image or the pdf of a paper, find the `assets` directory.
-- If you want to edit any of the other site text, find the `pages` directory.
-
-**Note**: Any edits to the readme.md file must be performed in both branches.
-
-
-Once you have finished your edits, you will need to do the following.
-
-1. Compile the website using Jekyll _into_ the `master` branch
-2. Push both the `source` and `master` branch to GitHub.
-
-
-### Making sure you're ready to compile the website
-Compilation of the website depends on Jekyll, which is a part of the Ruby ecosystem. Verify you have both Ruby  and the gem package manager by running the following.
+3. Start a local preview:
 
 ```
-gem --version
+npm start
 ```
 
-**Note** I (Bryan) had success with ruby 2.4.0. and 2.7.2 Consider installing `rbenv` as a ruby environment manager so that you can select the ruby version you use. Also, you will need a version of gem that is 2.7.0 or later to install Jekyll. Once you have gotten that version...
+Open <http://localhost:8080>. The preview rebuilds and reloads as you save files.
+`npm run build` builds the site once into the `_site` folder without starting a server.
 
-Run the following to install `jekyll` as well as a package management tool called `bundler`.
+4. Commit and push to `source` when you are happy. GitHub publishes the site.
 
-```
-gem install jekyll
-gem install bundler -v 2.1.4
-```
+# Where to make edits
+- To add a course, dataset, person, project or news item: add a Markdown file to the matching
+  folder in `collections/` (see "Explanation of collections" below).
+- To add a paper: see "Adding a paper" below.
+- To add an image or a paper's PDF: put it in `assets/` (`assets/images/...`, `assets/papers/`).
+- To edit any other site text: see the `pages/` folder and `index.md` (the home page).
+- To change the menu at the top of every page: `_data/menu.yml`.
+- To change site-wide settings (title, links, list of publication years): `_data/site.js`.
 
-**Note**: If you are using macOS High Sierra (10.13) or Mojave (10.14) or Catalina (10.15) you might experience
-difficulties installing Jekyll by only running the above command.
-If you receive the following error message, you may find [this post](https://github.com/jekyll/jekyll/issues/7274#issuecomment-445499110) helpful in resolving the issue.
+## Adding a paper
+1. Add its BibTeX entry to `_data/references.bib`. Please put it in the right place: papers
+   are listed in the order they appear in that file, grouped by year.
+2. Give the entry a key nobody else uses. (The build prints a warning if two entries share a key.)
+3. Put the PDF in `assets/papers/` and add a `url = {/assets/papers/your-file.pdf}` field.
+4. If it is the first paper of a new year, add the year to `publication-years` in `_data/site.js`.
 
-```
-ERROR:  Error installing jekyll:
-ERROR: Failed to build gem native extension.
-```
-
-Then, navigate to the directory containing the source branch (it should have a file
-called `Gemfile`) and run the following.
-
-```
-bundler install
-```
-
-This installs the rest of the RubyGems (packages) we need.
-
-### Compiling the website
-We can now compile the website to the directory containing the master branch.
-Navigate to the directory containing the source branch and execute the following command.
-```
-jekyll serve --destination <master-branch-directory>
-```
-**Note**: If you receive an error, you may need to prefix the previous command with `bundle exec`. This will let ruby know which gems to use to make this go.
-```
-bundle exec jekyll serve --destination <master-branch-directory>
-```
-If this is the first time you're running this bundle, you may need to run `bundle install` to install missing gems.
-```
-bundle install
-```
-**Note**: Windows users may encounter a `Liquid Exception` complaining about Unicode
-Normalization. Fix this by running `chcp 65001` in your terminal.
-
-
-If compilation succeeded, the `<master-branch-directory>` directory should now be populated with the
-newly-compiled site and your webpage will be locally visible at `http://localhost:4000`.
-
-
-### Deployment
-Website deployment is handled via GitHub. You now need to take 3 steps to deploy: Add any new files you've created to git control. Then commit the changes to them. Then push to github. You need to do this for **both** the source and master branches.
-
-```
-cd <your-local-branch-directory>
-
-git add .
-
-git commit -m "<your commit message goes here>"
-
-git push origin <your branch name>
-```
-Remember do this for **both** source and master.
-
-GitHub will render the `master` branch to `https://interactiveaudiolab.github.io`.
-
+Publications are formatted with the IEEE style in `assets/bibliography/ieee-with-url.csl`.
 
 # Dependencies
-- [Jekyll-Scholar](https://github.com/inukshuk/jekyll-scholar)
-- [Bootstrap 4.0](https://getbootstrap.com/docs/4.0/getting-started/introduction/)
-- [Jekyll](https://jekyllrb.com) (which uses Liquid markup)
-- Markdown (jekyll specifically uses Kramdown)
+- [Eleventy](https://www.11ty.dev) builds the site; its templates use the
+  [Liquid](https://liquidjs.com) template language.
+- [citation.js](https://citation.js.org) formats the BibTeX file into the publications list.
+- [Bootstrap 4.0](https://getbootstrap.com/docs/4.0/getting-started/introduction/), customized with Sass
+  (`assets/css`).
+- Markdown is processed by [markdown-it](https://github.com/markdown-it/markdown-it).
 
+Exact versions are pinned in `package-lock.json`, so every computer (and GitHub) builds with the same
+versions. To update them later, run `npm update`, check the site with `npm start`, and commit the
+updated `package-lock.json`.
 
 # File structure / explanation
 ```
-+--- _data: information on the navigation structure and BibTeX file.
++--- .github/workflows/deploy.yml: builds and publishes the site on every push to source
++--- eleventy.config.js: Eleventy settings (collections, Markdown, feed, etc.)
++--- _data: site settings (site.js), the top menu (menu.yml) and the BibTeX file (references.bib)
 +--- _includes: reusable templates used within layouts
-+--- _layouts: HTML files for page rendering, referenced by markdown pages to generate layouts
-+--- _plugins: for jekyll-scholar
-+--- _site: autogenerated site -- this is what needs to get copied over to master
++--- _layouts: HTML templates for page rendering, referenced by pages with "layout:"
++--- _site: the built site (created by the build; not committed)
++--- lib: helper code (BibTeX formatting, URL rules)
 +--- assets
-|   +--- bibliography: includes IEEE template for generating the publications page
-|   +--- css: contains SASS files for customized bootstrap
+|   +--- bibliography: the IEEE style used for the publications page
+|   +--- css: Sass files for the customized Bootstrap (compiled by main-css.11ty.js)
 |   +--- images
-+--- Collections: markdown files, essentially the content of the site, sorted by category.
+|   +--- papers: PDFs of papers
++--- collections: Markdown files, essentially the content of the site, sorted by category.
+|   +--- collections.11tydata.js: the layout and URL used for each kind of item
 |   +--- _courses: teaching materials for courses
 |   +--- _datasets
 |   +--- _people-alumni
-|   +--- _people-collaborators
 |   +--- _people-current
-|   +--- _posts: Posts is a category that is default to Jekyll, but this site will use it for news items
-|   +--- _projects
-+--- Old-demos: the content of the original site before the uplift
-+--- Pages: other markdown pages of the site that do not fall under collections.
+|   +--- _posts: news items
+|   +--- _projects-*: projects, one folder per research area (_projects-featured appear on the home page)
++--- demos: audio demos, published as they are
++--- pages: other pages of the site that do not fall under collections.
++--- estination: a stray copy of an old build. It is not published.
 
 ```
 
 # Site structure
 - Index
   - Projects, with individual pages for each project.
-  - Publications
-    - Publications-full: an alternate list of all publications as a static view
+  - Publications: the full list of publications (`/publications/`)
+    - Publications by year: the same list, collapsed by year (`/publications-by-year/`)
   - Resources
     - Datasets, with individual pages for each dataset.
     - Teaching, with individual pages for each course.
@@ -150,7 +107,7 @@ GitHub will render the `master` branch to `https://interactiveaudiolab.github.io
 
 # Explanation of collections
 
-Collections are Jekyll's way of grouping related content. The pages have a YAML front matter block to set variables relevant to the page. The rest of the page is markdown content.
+Collections group related content: each one is a folder under `collections/`. The pages have a YAML front matter block to set variables relevant to the page. The rest of the page is markdown content.
 
 ## Example front matter for each collection
 
@@ -208,19 +165,18 @@ funding: NSF
 collection: projects
 ```
 
-These variables can be utilized within the markdown content with the syntax ``{{ page.variable }}``
+These variables can be used within the Markdown content with the syntax ``{{ variable }}`` (for example ``{{ name }}``).
 
 ## Creating new items in a collection
 1. Create a new markdown file in the appropriate directory
     a. Ex. A new member in the lab would be created in collections/_people-current
-    b. The name of the file will be used to generate the URL for the individual page for that item, so make sure it's appropriately descriptive. (JohnSmith.md is better than John.md)
+    b. The name of the file is used to generate the URL for the individual page for that item, so make sure it's appropriately descriptive. (JohnSmith.md is better than John.md)
 2. Add the YAML variables relevant to the item's collection category
     a. See the previous section for what variables are needed.
-3. Under the dashed line, add the content of the entry, styled with Markdown. Jekyll specifically uses Kramdown. A guide/cheat sheet to markdown can be found [here](https://guides.github.com/features/mastering-markdown/).
-    a. Most of the index pages for these collections utilize excerpts. This is a feature built into Jekyll that pulls, by default, the first paragraph of content as a preview to the full entry.
-4. The exception to this process is Publications, which pulls information directly from a BibTeX bibliography with the help of jekyll-scholar. This file is located in _data/references.bib
-    please note-- url's in the .bib file are intended to  point to an external link of the paper itself.
-    Another important note: the publications page queries years from an array of `publication_years` located in the `config.yaml` file. Unfortunately this will need to be updated for every year there are publications to show.
+3. Under the dashed line, add the content of the entry, styled with Markdown. A guide/cheat sheet to markdown can be found [here](https://guides.github.com/features/mastering-markdown/).
+    a. Most of the index pages for these collections show an excerpt: by default the first paragraph of the content. To cut it somewhere else, add `excerpt_separator: <!--end_excerpt-->` to the front matter and put `<!--end_excerpt-->` where the excerpt should end.
+4. The exception to this process is Publications, which are read directly from the BibTeX file `_data/references.bib` (see "Adding a paper" above).
+    Please note: the `url` in a .bib entry should point to the paper itself (usually a PDF in `assets/papers`).
 
 # Writing content for accessibility
 
@@ -250,15 +206,3 @@ Some helpful tips for this as you add content to this site:
 
 ## Lists
 - If a piece of text is a list of items, or a table, use the semantic HTML markup for these formats. Things that look like a list that don't use the HTML syntax is difficult for a screen reader to navigate
-
-# Deployment
-Deployment is admittedly a bit hacky at the moment given the already-existing history in this repo, and the limitations that GitHub has on plugins that can be used on their site.
-1. Once you're finished making changes in development, be sure to run ``jekyll serve`` to re-render the site. If you don't none of your changes will appear on the site.
-2. merge any changes you've made into the ``source`` branch. This is, for our purposes, the master repo, as the ``master`` branch is just for the rendered site. Deal with conflicts that arise.
-3. Checkout the master branch in a separate directory from the source branch you have been working on.
-4. Copy the content of `_site` from the source branch directory into the new directory, replacing any previous files in master with the newly generated build files.
-5. In your directory containing the master branch, add the new files to git with ``git add .``.
-6. Commit your changes with ``git commit -m "merging source into master``.
-7. Upload your changes to GitHub with ``git push``. This will trigger a re-render of the webpage.
-
-The site may take a minute to re-render and publish.

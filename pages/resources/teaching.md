@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: liquid
 layout: one-column-list
 title: Teaching
 permalink: /resources/teaching.html

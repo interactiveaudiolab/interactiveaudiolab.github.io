@@ -10,16 +10,16 @@
     <ul class="list-unstyled preview-list">
         {% for item in collection %}
             <li class="media my-2">
-                {% if item.image %}
+                {% if item.data.image %}
                 <div>
-                    <img class="mr-3" src="{{ item.image }}" alt="{{ item.altdescription }}">
+                    <img class="mr-3" src="{{ item.data.image }}" alt="{{ item.data.altdescription }}">
                 </div>
                 {% endif %}
 
                 <div class="mt-0 mb-1">
-                    <h3 class="mt-0"><a href="{{ item.url }}">{{ item.name }}</a></h3>
-                    <h4 class=" h5 text-muted">{{ item.position }}</h4>
-                    <p>{{ item.excerpt | markdownify }}</p>
+                    <h3 class="mt-0"><a href="{{ item | itemUrl }}">{{ item.data.name }}</a></h3>
+                    <h4 class=" h5 text-muted">{{ item.data.position }}</h4>
+                    <p>{{ item | excerpt | markdownify }}</p>
                 </div>
             </li>
         {% endfor %}

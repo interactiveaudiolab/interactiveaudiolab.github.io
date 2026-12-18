@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: liquid
 layout: default
 title: "Publications"
 permalink: /publications/
