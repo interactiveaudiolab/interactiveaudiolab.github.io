@@ -2,6 +2,18 @@ $primary: #836EAA;
 $dark: #401F68;
 $secondary: #E4E0EE;
 
+
+// change the above to the below if I want to go all in on Stony Brook colors
+//
+//$primary: #990000;    // Stony Brook Red 
+//$dark: #1A1A1A;       // near-black
+//$secondary: #E6E6E6;  // light gray
+//
+// NOTE: to make the full change, I'd also need to change includes/header.html
+//               line 2: change bg-dark to bg-primary to make the menu bar red.
+
+
+
 $navbar-dark-color: #fff;
 $headings-color: $dark;
 
@@ -11,4 +23,5 @@ $headings-font-family: 'Roboto Condensed';
 $headings-font-family: 'Oswald';
 
 $navbar-brand-font-size: (1rem * 1.5);
+
 
