@@ -87,7 +87,6 @@ updated `package-lock.json`.
 |   +--- _projects-*: projects, one folder per research area (_projects-featured appear on the home page)
 +--- demos: audio demos, published as they are
 +--- pages: other pages of the site that do not fall under collections.
-+--- estination: a stray copy of an old build. It is not published.
 
 ```
 

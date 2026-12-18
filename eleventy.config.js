@@ -34,8 +34,6 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.ignores.add("readme.md");
   eleventyConfig.ignores.add("demos/**");
-  // estination/ is a stray copy of an old build (nothing links to it); it is not published.
-  eleventyConfig.ignores.add("estination/**");
   eleventyConfig.ignores.add("assets/**");
   eleventyConfig.ignores.add("lib/**");
 
